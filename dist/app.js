@@ -130,7 +130,7 @@ function lab(){
 document.querySelector('#nav').innerHTML=Object.entries(pages).map(([id,name])=>'<a data-page="'+id+'" href="#'+id+'">'+icon(id)+name+'</a>').join('');
 function route(){
  const [slug,query]=location.hash.slice(1).split('?'),page=Object.hasOwn(pages,slug)?slug:'overview';
- document.querySelector('#crumb').textContent=pages[page];document.title=pages[page]+' · Settlement Observatory';
+ document.querySelector('#crumb').textContent=pages[page];document.title=pages[page]+' · Google Pay Expense Split Research';
  for(const a of document.querySelectorAll('nav a')){const on=a.dataset.page===page;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
  if(page==='evidence')evidence(new URLSearchParams(query));else if(page==='lab')lab();else main.innerHTML=({overview,opportunities,investigation})[page]();
  window.scrollTo(0,0);
